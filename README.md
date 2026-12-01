@@ -1,14 +1,11 @@
-# Smailo — Sistem Informasi Penyuratan Elektronik RSUD X
-
-**Judul Capstone Design:**
-Pengembangan Sistem Smailo Terintegrasi Berbasis Web dan Mobile View dengan Implementasi AI OCR di RSUD X
+Smailo — Sistem Informasi Penyuratan Elektronik RSUD X
 
 **Tim Penyusun (Program Studi S1 Sistem Informasi — Universitas Negeri Surabaya):**
-- Klaudio P.H
-- Rizqi Nur Hidayat
+- Klaudio P.H 
+- Rizqi Nur Hidayat 
 - Noval Aditya Putra
 
-## Fitur Utama
+Fitur Utama
 
 1. **Implementasi Lengkap Layar Prototipe**:
    - **Layar Desktop 1440×960 px**: Autentikasi & pemilih peran, Dashboard statistik (`61,76%` disposisi), Surat Masuk & Disposisi, Surat Keluar (Nota Dinas, Edaran, Undangan), Verifikasi Berjenjang (Kasubbag → Kabag → Wadir → Tata Usaha), Penomoran Resmi & Cetak PDF, Notifikasi, Laporan Rekapitulasi, dan Manajemen Pengguna (Super Admin).
