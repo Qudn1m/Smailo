@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <!-- Layar 01: Masuk dan Pilih Peran -->
   <div id="screen-login" class="login-shell">
     <div class="login-left">
       <div>
@@ -89,9 +88,7 @@
     </div>
   </div>
 
-  <!-- Shell Utama Desktop (Layar 02 - 28) -->
   <div id="desktop-shell" class="app-shell hidden">
-    <!-- Sidebar 248px -->
     <aside id="app-sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="brand-logo">smailo</div>
@@ -110,9 +107,7 @@
       </div>
     </aside>
 
-    <!-- Main Area -->
     <div class="main-wrapper">
-      <!-- Topbar 80px -->
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" class="mobile-menu-btn" onclick="SmailoApp.toggleSidebar()" aria-label="Buka menu">
@@ -148,12 +143,10 @@
         </div>
       </header>
 
-      <!-- Workspace Content -->
       <main id="workspace" class="workspace"></main>
     </div>
   </div>
 
-  <!-- Shell Mobile View 375x812px (Layar 29 - 36) -->
   <div id="mobile-shell" class="mobile-shell hidden">
     <div class="mobile-stage-bar">
       <div class="flex items-center gap-2">
@@ -201,7 +194,6 @@
     </div>
   </div>
 
-  <!-- Modal Lab Pengujian S1SI-CD-5 -->
   <div id="test-lab-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="test-lab-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -237,7 +229,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="assets/js/app.js"></script>
