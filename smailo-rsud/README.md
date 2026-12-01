@@ -34,10 +34,3 @@ smailo-rsud/
    - Simulasi ekstraksi teks dokumen (`1,5 detik`), pendeteksian kata tidak baku sesuai kaidah PUEBI (contoh: `pelayanaan → pelayanan`, `kerjasamanya → kerja samanya`), penerapan koreksi langsung ke editor surat, serta skenario *fallback* ketika layanan AI tidak tersedia (Layar 22).
 4. **Lab Pengujian Sistem (`S1SI-CD-5`)**:
    - Pelacakan otomatis **50 skenario Black-Box**, ringkasan **UAT (`REQ-01`–`REQ-05`)**, simulator **Stress & Load Test** (50–500 *Virtual Users*), serta ekspor log pengujian untuk lampiran dokumen CD-5.
-
-## Cara Menjalankan & Deploy ke Vercel
-
-1. **Lokal:** Buka langsung berkas `index.html` di peramban modern (Chrome, Edge, Firefox) atau jalankan dengan *Live Server*.
-2. **GitHub & Vercel:**
-   - Unggah seluruh isi folder `smailo-rsud/` ke repositori GitHub.
-   - Masuk ke [vercel.com](https://vercel.com), pilih **Add New Project**, impor repositori GitHub tersebut, lalu klik **Deploy**.
