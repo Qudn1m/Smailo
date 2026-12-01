@@ -1,4 +1,4 @@
-Smailo — Sistem Informasi Penyuratan Elektronik RSUD X
+Smailo - Sistem Informasi Penyuratan Elektronik RSUD X
 
 **Tim Penyusun (Program Studi S1 Sistem Informasi — Universitas Negeri Surabaya):**
 - Klaudio P.H 
