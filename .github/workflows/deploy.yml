@@ -25,6 +25,5 @@ jobs:
               repo_id='Qudnim/smailo',
               repo_type='space',
               commit_message='Deploy Smailo backend',
-              ignore_patterns=['.git/*', '.github/*', '*__pycache__*', '*.pyc', 'config.ini'],
           )
           "
