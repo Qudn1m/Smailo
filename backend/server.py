@@ -159,3 +159,73 @@ def act(c, a, d):
             9 if 'revisi' in d['status'] else 16,
             'pegawai' if 'revisi' in d['status'] else 'tata_usaha',
         )
+        if 'revisi' in d['status']:
+            c.execute('INSERT INTO revisi(mail_id,keterangan) VALUES(?,?)', (d['id'], d.get('catatan', '')))
+    if a == 'read':
+        c.execute('UPDATE mail SET unread=0 WHERE id=?', (d['id'],))
+    if a == 'disposisi':
+        c.execute(
+            'INSERT INTO mail_to(mail_id,tujuan,batas,prioritas,instruksi) VALUES(?,?,?,?,?)',
+            [d[k] for k in ('id', 'tujuan', 'batas', 'prioritas', 'instruksi')],
+        )
+        notif(c, 'Disposisi dikirim ke ' + d['tujuan'], 'Batas ' + d['batas'], 6, 'pegawai')
+    if a == 'user':
+        v = [d['name'], d['unit'], d['email'], d['role']]
+        if d.get('id'):
+            c.execute('UPDATE "user" SET name=?,unit=?,email=?,role=? WHERE id=?', v + [d['id']])
+        else:
+            c.execute('INSERT INTO "user"(name,unit,email,role,password) VALUES(?,?,?,?,?)', v + [h('smailo123')])
+    if a == 'userstatus':
+        c.execute('UPDATE "user" SET status=? WHERE id=?', (d['status'], d['id']))
+    return {}
+
+
+class S(BaseHTTPRequestHandler):
+    def send_cors(self):
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_cors()
+        self.end_headers()
+
+    def send(self, code, body, t='application/json'):
+        self.send_response(code)
+        self.send_header('Content-Type', t)
+        self.send_header('Cache-Control', 'no-store')
+        self.send_cors()
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        p = self.path.split('?')[0]
+        if p == '/api/state':
+            c = con()
+            b = json.dumps(state(c)).encode()
+            c.close()
+            return self.send(200, b)
+        f = (ROOT / (p.lstrip('/') or 'index.html')).resolve()
+        if f.is_file() and (f == ROOT / 'index.html' or ROOT / 'assets' in f.parents):
+            return self.send(200, f.read_bytes(), mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
+        self.send(404, b'{}')
+
+    def do_POST(self):
+        c = con()
+        try:
+            d = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+            with c:
+                r = act(c, self.path.split('/')[-1], d)
+            self.send(200, json.dumps(r).encode())
+        except Exception as e:
+            self.send(400, json.dumps({'error': str(e)}).encode())
+        finally:
+            c.close()
+
+
+if __name__ == '__main__':
+    init()
+    port = int(os.environ.get('PORT') or os.environ.get('GRADIO_SERVER_PORT') or 8000)
+    print(f'Smailo aktif di port {port}')
+    ThreadingHTTPServer(('0.0.0.0', port), S).serve_forever()
