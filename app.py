@@ -10,6 +10,7 @@ except ImportError:
 
 from fastapi import Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from gradio import Server
@@ -24,6 +25,12 @@ if spaces:
 
 app = Server()
 demo = app  # nama yang dicari mode hot reload di Spaces
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=['https://qudn1m.github.io'],
+    allow_methods=['GET', 'POST'],
+    allow_headers=['Content-Type'],
+)
 app.mount('/assets', StaticFiles(directory=ROOT / 'assets'), name='assets')
 
 
