@@ -20,10 +20,10 @@ jobs:
           from huggingface_hub import HfApi
           api = HfApi(token=os.environ['HF_TOKEN'])
           api.upload_folder(
-              folder_path='backend',
+              folder_path='.',
               repo_id='Qudnim/smailo',
               repo_type='space',
               commit_message='Deploy Smailo backend',
-              ignore_patterns=['__pycache__', '*.pyc', 'config.ini'],
+              ignore_patterns=['.git', '.github', '__pycache__', '*.pyc', 'config.ini'],
           )
           "
