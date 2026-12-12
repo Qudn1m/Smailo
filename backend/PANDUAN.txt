@@ -1,0 +1,5 @@
+1. Instal Python 3 (centang "Add Python to PATH") dan PostgreSQL (ingat kata sandi user postgres).
+2. Buka config.ini, ganti GANTI_KATA_SANDI dengan kata sandi tersebut.
+3. Klik dua kali INSTAL.bat (sekali saja, perlu internet).
+4. Klik dua kali JALANKAN.bat, lalu buka http://localhost:8000
+Database "smailo" dan tabelnya dibuat otomatis. Lihat isinya lewat pgAdmin.
