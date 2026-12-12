@@ -17,4 +17,4 @@ jobs:
           git config user.name "GitHub Actions"
           git add .
           git commit -m "Deploy Smailo backend"
-          git push --force https://YOUR_HF_USERNAME:$HF_TOKEN@huggingface.co/spaces/YOUR_HF_USERNAME/smailo main
+          git push --force https://Qudnim:$HF_TOKEN@huggingface.co/spaces/Qudnim/smailo
