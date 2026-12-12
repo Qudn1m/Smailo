@@ -9,8 +9,9 @@ ROOT = Path(__file__).resolve().parent
 
 
 def get_db_url():
+    env = {k.upper(): v for k, v in os.environ.items()}
     for key in ('DATABASE_URL', 'POSTGRES_URL', 'NEON_DATABASE_URL', 'DB_URL'):
-        val = os.environ.get(key, '').strip()
+        val = env.get(key, '').strip()
         if val:
             if val.startswith('psql '):
                 val = val[5:].strip()
