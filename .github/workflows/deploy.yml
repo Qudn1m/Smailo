@@ -7,14 +7,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Push backend to Hugging Face Space
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Upload backend to Hugging Face Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          cd backend
-          git init
-          git config user.email "deploy@github.com"
-          git config user.name "GitHub Actions"
-          git add .
-          git commit -m "Deploy Smailo backend"
-          git push --force https://Qudnim:$HF_TOKEN@huggingface.co/spaces/Qudnim/smailo
+          pip install -q huggingface_hub
+          python -c "
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ['HF_TOKEN'])
+          api.upload_folder(
+              folder_path='backend',
+              repo_id='Qudnim/smailo',
+              repo_type='space',
+              commit_message='Deploy Smailo backend',
+              ignore_patterns=['__pycache__', '*.pyc', 'config.ini'],
+          )
+          "
