@@ -1,8 +1,0 @@
-CREATE TABLE IF NOT EXISTS "user"(id SERIAL PRIMARY KEY,name TEXT NOT NULL,unit TEXT,email TEXT UNIQUE NOT NULL,password TEXT NOT NULL,role TEXT NOT NULL,status TEXT DEFAULT 'Aktif');
-CREATE TABLE IF NOT EXISTS mail(id SERIAL PRIMARY KEY,arah TEXT,jenis TEXT,nomor TEXT,tanggal TEXT,perihal TEXT,dari TEXT,kepada TEXT,isi TEXT,lampiran TEXT,sifat TEXT DEFAULT 'Biasa',status TEXT,catatan TEXT DEFAULT '',unread INTEGER DEFAULT 1);
-CREATE TABLE IF NOT EXISTS mail_to(id SERIAL PRIMARY KEY,mail_id INTEGER NOT NULL REFERENCES mail(id),tujuan TEXT,batas TEXT,prioritas TEXT,instruksi TEXT,status TEXT DEFAULT 'Menunggu tindak lanjut');
-CREATE TABLE IF NOT EXISTS revisi(id SERIAL PRIMARY KEY,mail_id INTEGER NOT NULL REFERENCES mail(id),keterangan TEXT,tanggal TIMESTAMP DEFAULT now());
-CREATE TABLE IF NOT EXISTS file(id SERIAL PRIMARY KEY,mail_id INTEGER REFERENCES mail(id),filename TEXT,tipe TEXT,berkas BYTEA);
-CREATE TABLE IF NOT EXISTS master_alur(id SERIAL PRIMARY KEY,jenis TEXT,status TEXT);
-CREATE TABLE IF NOT EXISTS alur_dtl(id SERIAL PRIMARY KEY,alur_id INTEGER REFERENCES master_alur(id),urut INTEGER,jabatan TEXT,respon TEXT);
-CREATE TABLE IF NOT EXISTS notifikasi(id SERIAL PRIMARY KEY,title TEXT,"desc" TEXT,"targetScreen" INTEGER,role TEXT);
