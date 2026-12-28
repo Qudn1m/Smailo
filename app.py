@@ -4,7 +4,7 @@ import os
 os.environ['GRADIO_SSR_MODE'] = 'false'
 
 try:
-    import spaces  # hanya ada di Hugging Face; harus diimpor sebelum gradio
+    import spaces
 except ImportError:
     spaces = None
 
@@ -18,13 +18,12 @@ from gradio import Server
 from server import ROOT, act, con, init, state
 
 if spaces:
-    # ZeroGPU mewajibkan minimal satu fungsi GPU. Fungsi ini tidak pernah dipanggil.
     @spaces.GPU
     def _gpu_placeholder():
         return None
 
 app = Server()
-demo = app  # nama yang dicari mode hot reload di Spaces
+demo = app
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['https://qudn1m.github.io'],
